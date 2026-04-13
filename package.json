@@ -1,0 +1,48 @@
+{
+  "name": "piero-axiom",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "start": "vite preview --host 0.0.0.0 --port 4001",
+    "preview": "vite preview",
+    "images:generate-json": "node scripts/generate-validated-product-image-json.mjs",
+    "images:fix": "node scripts/fix-product-images.mjs",
+    "images:update-from-json": "node scripts/update-product-images-from-batches.mjs",
+    "db:setup": "powershell -Command \"$env:SUPABASE_DB_PASSWORD = (Get-Content .env | Select-String 'SUPABASE_DB_PASSWORD=').ToString().Split('=')[1].Trim(); $env:SUPABASE_ACCESS_TOKEN = (Get-Content .env | Select-String 'SUPABASE_ACCESS_TOKEN=').ToString().Split('=')[1].Trim(); npx supabase link --project-ref ixjxrxqmrspbwijpztye --password $env:SUPABASE_DB_PASSWORD; npx supabase db push\""
+  },
+  "dependencies": {
+    "@react-input/mask": "^2.0.4",
+    "@stripe/stripe-js": "^4.10.0",
+    "@supabase/supabase-js": "^2.103.0",
+    "@tanstack/react-query": "^5.98.0",
+    "clsx": "^2.1.1",
+    "d3-geo": "^3.1.1",
+    "embla-carousel-react": "^8.6.0",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^0.511.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1",
+    "topojson-client": "^3.1.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "supabase": "^2.89.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^6.0.2",
+    "vite": "^5.4.19"
+  }
+}

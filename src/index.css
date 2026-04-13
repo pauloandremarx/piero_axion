@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --project-owner: 'Paulo Andre Marques Novaes';
+  --project-credit: 'Projeto criado por Paulo Andre Marques Novaes';
+  --pamn-signature: 'Paulo Andre Marques Novaes';
+}
+
+body::after {
+  content: var(--project-credit);
+  display: none;
+}
+
+body.paulo-novaes {}
+
+@layer base {
+  * {
+    @apply border-sand/20;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  body {
+    @apply bg-ivory text-noir font-sans antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(198, 161, 91, 0.14), transparent 28%),
+      radial-gradient(circle at right, rgba(142, 114, 64, 0.1), transparent 24%);
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-[0.04em];
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply font-sans outline-none;
+  }
+
+  ::selection {
+    @apply bg-tobacco text-ivory;
+  }
+
+  #root {
+    @apply min-h-screen font-sans;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply w-full px-[1em];
+  }
+
+  .glass-panel {
+    @apply rounded-[0.9rem] border border-white/10 bg-white/80 backdrop-blur-xl;
+  }
+
+  .hero-stage {
+    height: 78vh;
+  }
+
+  .feature-stage {
+    min-height: 52vh;
+  }
+
+  .safari-video-fix {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .soft-backdrop {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .hero-action-surface {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .section-space {
+    @apply py-12 tablet:py-16 desktop:py-20;
+  }
+
+  .luxury-link {
+    @apply relative inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-noir/75 transition hover:text-noir;
+  }
+
+  .luxury-link::after {
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-noir transition-transform duration-300 content-[''];
+  }
+
+  .luxury-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  .field-base {
+    @apply h-14 w-full border border-noir/10 bg-white/90 px-4 text-sm text-noir placeholder:text-noir/35 transition focus:border-tobacco focus:ring-0;
+  }
+
+  .input-effect {
+    @apply relative;
+  }
+
+  .effect-22 {
+    @apply relative z-[2] h-16 w-full border-b border-l-0 border-r-0 border-t-0 border-noir/10 bg-transparent px-0 pb-3 pt-7 text-[15px] text-noir transition duration-300 outline-none;
+  }
+
+  .effect-22:focus {
+    @apply border-tobacco;
+  }
+
+  .input-effect .focus-bg {
+    @apply absolute left-0 top-[8px] z-[1] h-[calc(100%-8px)] w-0 bg-transparent transition-all duration-300;
+  }
+
+  .input-effect .effect-22:focus ~ .focus-bg,
+  .input-effect .effect-22.has-content ~ .focus-bg {
+    @apply w-0 bg-transparent;
+  }
+
+  .input-effect .effect-22-label {
+    @apply pointer-events-none absolute left-0 top-[24px] z-[2] text-[15px] text-noir/40 transition-all duration-300;
+    letter-spacing: 0.5px;
+  }
+
+  .input-effect .effect-22:focus ~ .effect-22-label,
+  .input-effect .effect-22.has-content ~ .effect-22-label {
+    @apply left-0 top-[-14px] text-[10px] font-semibold uppercase tracking-[0.22em] text-tobacco;
+  }
+}
+
+@supports (height: 100svh) {
+  .hero-stage {
+    height: 78svh;
+  }
+
+  .feature-stage {
+    min-height: 52svh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-stage-desktop {
+    height: 92vh;
+  }
+
+  .feature-stage-desktop {
+    min-height: 62vh;
+  }
+}
+
+@supports (height: 100svh) {
+  @media (min-width: 1024px) {
+    .hero-stage-desktop {
+      height: 92svh;
+    }
+
+    .feature-stage-desktop {
+      min-height: 62svh;
+    }
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  html,
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .glass-panel {
+    background: rgb(255 255 255 / 92%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .soft-backdrop {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-action-surface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .safari-video-fix {
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+}

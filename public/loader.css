@@ -1,0 +1,71 @@
+:root {
+  --ivory: #f7f3ee;
+  --noir: #050505;
+}
+
+body {
+  background-color: var(--ivory);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#initial-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ivory);
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.loader-content {
+  font-family: 'Outfit', sans-serif;
+  text-align: center;
+}
+
+.loader-logo {
+  margin-bottom: 20px;
+  color: var(--noir);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.loader-bar {
+  width: 120px;
+  height: 1px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: rgb(5 5 5 / 10%);
+}
+
+.loader-progress {
+  width: 50%;
+  height: 100%;
+  background: var(--noir);
+  animation: loading 1.5s infinite ease-in-out;
+}
+
+@keyframes loading {
+  0% {
+    transform: translateX(-150%);
+  }
+
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+body.app-ready #initial-loader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body.app-ready {
+  overflow: auto;
+}

@@ -1,0 +1,11 @@
+{
+  "total": 150,
+  "men": 75,
+  "women": 75,
+  "source": "latency/flagship_fashion",
+  "files": [
+    "validated-product-images-01.json",
+    "validated-product-images-02.json",
+    "validated-product-images-03.json"
+  ]
+}
